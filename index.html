@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>French Alphabet for Kids</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', sans-serif;
+      background-color: #fef9e7;
+      color: #333;
+    }
+
+    header {
+      background-color: #ffb6c1;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    header img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    h1 {
+      color: #ff4081;
+      margin-top: 10px;
+      font-size: 2.5em;
+    }
+
+    .term {
+      margin: 40px 20px;
+    }
+
+    .term h2 {
+      text-align: center;
+      color: #2196f3;
+      font-size: 2em;
+    }
+
+    .letters {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      max-width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.5em;
+      color: #ff9800;
+      margin: 5px 0;
+    }
+
+    .card p {
+      font-size: 1.2em;
+      color: #555;
+      margin: 5px 0;
+    }
+
+    .card button {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .card button:hover {
+      background-color: #45a049;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #ffb6c1;
+      padding: 15px;
+      font-size: 1.2em;
+      color: #333;
+      border-top: 2px solid #f48fb1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- صورة الغلاف - غيّر اللينك ده -->
+    <img src="image/hero-3.jpg" alt="Cover Image">
+    <h1>Les lettres françaises ✨</h1>
+  </header>
+
+  <!-- الترم الأول -->
+  <section class="term">
+    <h2>Premier Semestre : A → P</h2>
+    <div class="letters" id="term1"></div>
+  </section>
+
+  <!-- الترم الثاني -->
+  <section class="term">
+    <h2>2ème Trimestre : Q → Z</h2>
+    <div class="letters" id="term2"></div>
+  </section>
+
+  <footer>© 2025 - Site éducatif pour enfants | Made with ❤️ by Eng/Mostafa_ali</footer>
+
+  <script>
+    // بيانات الحروف والصور والصوت
+    const letters = [
+      { letter: "A", word: "Avion", img: "image/photo_2025-10-23_15-27-21.jpg", audio: "rec/audio_2025-10-23_16-06-06.ogg" },
+      { letter: "B", word: "Bonbon", img: "image/photo_2025-10-23_15-27-25.jpg", audio: "rec/b.ogg" },
+      { letter: "C", word: "Cartable", img: "image/photo_2025-10-23_15-27-38.jpg", audio: "rec/c.ogg" },
+      { letter: "D", word: "Dauphin", img: "image/photo_2025-10-23_15-27-37.jpg", audio: "rec/d.ogg" },
+      { letter: "E", word: "Éléphant", img: "image/photo_2025-10-23_15-27-36.jpg", audio: "rec/e.ogg" },
+      { letter: "F", word: "Fraise", img: "image/photo_2025-10-23_15-27-32.jpg", audio: "rec/f.ogg" },
+      { letter: "G", word: "Glase", img: "image/photo_2025-10-23_15-27-33.jpg", audio: "rec/g.ogg" },
+      { letter: "H", word: "Hôtel", img: "image/photo_2025-10-23_15-27-35.jpg", audio: "rec/h.ogg" },
+      { letter: "I", word: "Image", img: "image/photo_2025-10-23_15-27-28.jpg", audio: "rec/i.ogg" },
+      { letter: "J", word: "Jupe", img: "image/photo_2025-10-23_15-27-43.jpg", audio: "rec/j.ogg" },
+      { letter: "K", word: "Kiwi", img: "image/photo_2025-10-23_15-27-41.jpg", audio: "rec/k.ogg" },
+      { letter: "L", word: "Lampe", img: "image/photo_2025-10-23_15-27-39.jpg", audio: "rec/l.ogg" },
+      { letter: "M", word: "Maison", img: "image/photo_2025-10-23_15-27-40.jpg", audio: "rec/m.ogg" },
+      { letter: "N", word: "Nez", img: "image/photo_2025-10-23_15-27-52.jpg", audio: "rec/n.ogg" },
+      { letter: "O", word: "Orange", img: "image/photo_2025-10-23_15-27-49.jpg", audio: "rec/o.ogg" },
+      { letter: "P", word: "Pomme", img: "image/photo_2025-10-23_15-27-48.jpg", audio: "rec/p.ogg" },
+      { letter: "Q", word: "Quatre", img: "image/photo_2025-10-23_15-27-45.jpg", audio: "rec/q.ogg" },
+      { letter: "R", word: "Radio", img: "image/photo_2025-10-23_15-27-46.jpg", audio: "rec/r.ogg" },
+      { letter: "S", word: "Sandwich", img: "image/photo_2025-10-23_15-27-47.jpg", audio: "rec/s.ogg" },
+      { letter: "T", word: "Table", img: "image/photo_2025-10-23_15-27-44.jpg", audio: "rec/t.ogg" },
+      { letter: "U", word: "Uniforme", img: "image/photo_2025-10-23_15-28-00.jpg", audio: "rec/u.ogg" },
+      { letter: "V", word: "Vélo", img: "image/photo_2025-10-23_15-27-59.jpg", audio: "rec/v.ogg" },
+      { letter: "W", word: "Wagon", img: "image/photo_2025-10-23_15-27-58.jpg", audio: "rec/w.ogg" },
+      { letter: "X", word: "Xylophone", img: "image/photo_2025-10-23_15-27-55.jpg", audio: "rec/x.ogg" },
+      { letter: "Y", word: "Yoyo", img: "image/photo_2025-10-23_15-27-56.jpg", audio: "rec/y.ogg" },
+      { letter: "Z", word: "Zèbre", img: "image/photo_2025-10-23_15-27-57.jpg", audio: "rec/z.ogg" },
+    ];
+
+   const term1 = document.getElementById("term1");
+  const term2 = document.getElementById("term2");
+  let currentAudio = null; // علشان نوقف الصوت السابق
+
+  letters.forEach((l, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <h3>${l.letter}</h3>
+      <img src="${l.img}" alt="${l.word}" onclick="zoomImage('${l.img}')">
+      <p>${l.word}</p>
+      <button onclick="playSound('${l.audio}')">🔊 Écouter</button>
+    `;
+    (i < 16 ? term1 : term2).appendChild(card);
+  });
+
+  // تشغيل الصوت وإيقاف السابق
+  function playSound(src) {
+    if (currentAudio) currentAudio.pause();
+    currentAudio = new Audio(src);
+    currentAudio.play();
+  }
+
+  // تكبير الصورة لما تدوس عليها
+  function zoomImage(src) {
+    const overlay = document.createElement("div");
+    overlay.style.position = "fixed";
+    overlay.style.top = 0;
+    overlay.style.left = 0;
+    overlay.style.width = "100%";
+    overlay.style.height = "100%";
+    overlay.style.background = "rgba(0,0,0,0.8)";
+    overlay.style.display = "flex";
+    overlay.style.alignItems = "center";
+    overlay.style.justifyContent = "center";
+    overlay.style.zIndex = "999";
+    overlay.innerHTML = `
+      <img src="${src}" style="max-width:90%; max-height:90%; border-radius:20px; box-shadow:0 0 20px #fff;">
+    `;
+    document.body.appendChild(overlay);
+    overlay.onclick = () => overlay.remove();
+  }
+</script>
+</body>
+</html>
